@@ -1,0 +1,26 @@
+meta {
+  name: create job
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUri}}/jobs
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Frontend Developer",
+    "companyName": "Tech Innovators Inc.",
+    "description": "We are looking for a skilled frontend developer to join our team.",
+    "workLocation": "Remote",
+    "type": "Full-time",
+    "salary": "$80,000 - $100,000",
+    "field": "Software Engineering",
+    "requirements": "3+ years of experience with React, strong understanding of HTML/CSS.",
+    "responsibilities": "Develop user interfaces, collaborate with backend developers, and participate in code reviews."
+  }
+  
+}

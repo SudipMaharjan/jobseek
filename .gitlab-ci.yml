@@ -1,0 +1,87 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH =~ /^hotfix\/.*$/
+    - if: $CI_COMMIT_BRANCH =~ /^feature\/.*$/
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+stages:
+  - dependencies
+  - build
+  - test
+
+variables:
+  NODE_VERSION: "20"
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .npm/
+    - frontend/node_modules/
+    - backend/node_modules/
+    - shared/node_modules/
+
+#install dependencies for all packages
+install_dependencies:
+  stage: dependencies
+  image: node:${NODE_VERSION}
+  script:
+    - echo "Installing dependencies for all packages..."
+    - cd shared && npm ci
+    - cd ../backend && npm ci
+    - cd ../frontend && npm ci
+  artifacts:
+    paths:
+      - shared/node_modules/
+      - backend/node_modules/
+      - frontend/node_modules/
+    expire_in: 1 hour
+
+#build shared first since the others depend on it
+build_shared:
+  stage: build
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install_dependencies
+  script:
+    - echo "Building shared package..."
+    - cd shared
+    - npm run build
+  artifacts:
+    paths:
+      - shared/dist/
+    expire_in: 1 hour
+
+#build backend
+build_backend:
+  stage: build
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install_dependencies
+    - build_shared
+  script:
+    - echo "Building backend..."
+    - cd backend
+    - npm run build
+  artifacts:
+    paths:
+      - backend/dist/
+    expire_in: 1 hour
+
+#build frontend
+build_frontend:
+  stage: build
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install_dependencies
+    - build_shared
+  script:
+    - echo "Building frontend..."
+    - cd frontend
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/.next/
+    expire_in: 1 hour

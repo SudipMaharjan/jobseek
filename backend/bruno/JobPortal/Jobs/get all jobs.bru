@@ -1,0 +1,11 @@
+meta {
+  name: get all jobs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUri}}/jobs
+  body: none
+  auth: inherit
+}

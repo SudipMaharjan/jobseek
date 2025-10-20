@@ -1,0 +1,15 @@
+meta {
+  name: delete job
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUri}}/jobs/:jobId
+  body: none
+  auth: inherit
+}
+
+params:path {
+  jobId: 
+}

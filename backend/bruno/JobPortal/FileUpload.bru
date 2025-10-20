@@ -1,0 +1,19 @@
+meta {
+  name: file upload
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUri}}/upload
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  file: @file(Z:\Downloads\DevOpsK8s_P4_SS25.pdf)
+}
+
+body:file {
+  file: @file(Z:\Downloads\DevOpsK8s_P4_SS25.pdf) @contentType(application/pdf)
+}

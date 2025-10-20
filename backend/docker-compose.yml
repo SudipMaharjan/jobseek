@@ -1,0 +1,25 @@
+version: '3.1'
+
+services:
+  fwe-job-db:
+    image: postgis/postgis:latest
+    restart: always
+    environment:
+
+      POSTGRES_DB: job_Db
+      POSTGRES_USER: job_user
+      POSTGRES_PASSWORD: securePassword321
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'job_user', '-d', 'job_Db']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - fwe-job:/var/lib/postgresql/data
+
+volumes:
+  fwe-job:
+    driver: local
+

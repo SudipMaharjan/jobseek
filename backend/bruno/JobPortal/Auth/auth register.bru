@@ -1,0 +1,21 @@
+meta {
+  name: auth register
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUri}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Alice Johnson",
+    "email": "alice2@example.com",
+    "password": "securePass123",
+    "role": "admin"
+  }
+  
+}

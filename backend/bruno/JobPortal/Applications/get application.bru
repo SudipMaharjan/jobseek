@@ -1,0 +1,15 @@
+meta {
+  name: get application
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUri}}/applications/:applicationId
+  body: none
+  auth: inherit
+}
+
+params:path {
+  applicationId: 
+}

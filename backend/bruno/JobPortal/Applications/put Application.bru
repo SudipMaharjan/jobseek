@@ -1,0 +1,24 @@
+meta {
+  name: put Application
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUri}}/applications
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "userId": "12345",
+    "jobId": "98765",
+    "applicantName": "Jane Doe",
+    "applicantEmail": "jane.doe@example.com",
+    "coverLetterUrl": "https://example.com/cover-letter.pdf",
+    "resumeUrl": "https://example.com/resume.pdf",
+    "status": "submitted"
+  }
+  
+}

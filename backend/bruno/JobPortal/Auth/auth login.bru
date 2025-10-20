@@ -1,0 +1,18 @@
+meta {
+  name: auth login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUri}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "alice2@example.com",
+    "password": "securePass123"
+  }
+}
